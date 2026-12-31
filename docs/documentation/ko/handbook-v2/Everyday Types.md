@@ -648,8 +648,8 @@ Null 검사의 부재는 버그의 주요 원인이 되기도 합니다. 별다�
 옵셔널 프로퍼티를 사용하기에 앞서 `undefined` 여부를 검사하는 것과 마찬가지로, *좁히기*를 통하여 `null`일 수 있는 값에 대한 검사를 수행할 수 있습니다.
 
 ```ts twoslash
-function doSomething(x: string | undefined) {
-  if (x === undefined) {
+function doSomething(x: string | null) {
+  if (x === null) {
     // 아무 것도 하지 않는다
   } else {
     console.log("Hello, " + x.toUpperCase());
@@ -664,7 +664,7 @@ TypeScript에서는 명시적인 검사를 하지 않고도 타입에서 `null`�
 표현식 뒤에 `!`를 작성하면 해당 값이 `null` 또는 `undefined`가 아니라고 타입 단언하는 것입니다.
 
 ```ts twoslash
-function liveDangerously(x?: number | undefined) {
+function liveDangerously(x?: number | null) {
   // 오류 없음
   console.log(x!.toFixed());
 }
